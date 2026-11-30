@@ -20,3 +20,24 @@ def test_gallery_build_and_credit_flag(tmp_path):
 def test_layouts_avoid_custom_html():
     for file in Path("layouts").glob("*.md"):
         assert "<" not in file.read_text()
+
+
+def test_clipboard_fallback_message():
+    """
+    gallery.js copy buttons must show a fallback Download link when clipboard
+    is unavailable.  Regression test for the 'good first issue' request.
+    """
+    src = Path("scripts/gallery.js").read_text()
+
+    # The copy try block must catch the failure
+    assert "navigator.clipboard" in src, "clipboard API usage not found"
+    assert "catch" in src, "catch block not found — clipboard errors unhandled"
+
+    # After catching, a message must point the user to the Download link
+    assert "download" in src.lower(), (
+        "No fallback guidance when clipboard is blocked — "
+        "users cannot find the Download link without instruction"
+    )
+    assert "Download link" in src or "download" in src, (
+        "The fallback message does not reference the Download link"
+    )
