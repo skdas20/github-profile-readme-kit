@@ -1,0 +1,8 @@
+# GitHub Profile README Kit
+
+> Four ready-to-copy GitHub profile README layouts for minimal, open-source, project-focused, and research profiles.
+
+- [Source and quick start](https://github.com/skdas20/github-profile-readme-kit)
+- [Layout gallery](https://skdas20.github.io/github-profile-readme-kit/)
+
+Copy a layout into README.md in a public repository named after your GitHub username. Replace the sample placeholders and check GitHub's preview. No dependencies are needed to use the layouts. MIT license.
